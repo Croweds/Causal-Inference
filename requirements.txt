@@ -1,0 +1,5 @@
+# Versões registradas na máquina usada para produzir os resultados do artigo.
+# A fixação das versões reduz diferenças entre execuções em outros ambientes.
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Se este código for útil, cite o estudo e este repositório."
+title: "Inferência causal aplicada ao escalonamento horizontal"
+type: software
+authors:
+  - family-names: "Veiga"
+    given-names: "Rolf"
+version: 1.0.0
+date-released: 2026-10-03
