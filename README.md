@@ -38,47 +38,7 @@ executado.
 - pandas;
 - matplotlib.
 
-O código não depende de `statsmodels`, `scikit-learn` ou `DoWhy`. A regressão
-logística do propensity score é implementada diretamente com NumPy.
-
-## Instalação no Windows, Linux ou macOS
-
-Abra um terminal na pasta do projeto e crie um ambiente virtual:
-
-```bash
-python -m venv .venv
-```
-
-Ative o ambiente no Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-No Linux ou macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Instale as dependências usando o mesmo interpretador que executará o programa:
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-### Configuração no PyCharm
-
-1. Abra a pasta do projeto no PyCharm.
-2. Acesse **File > Settings > Project > Python Interpreter**.
-3. Selecione o interpretador localizado em `.venv`.
-4. Abra `main.py` e escolha **Run 'main'**.
-
-Usar `python -m pip` evita instalar as bibliotecas em um Python diferente do
-interpretador configurado no projeto.
-
-## Execução completa do artigo
+## Execução completa
 
 Execute sem argumentos para usar 2.000 observações, 20 repetições e 500
 reamostragens bootstrap:
@@ -132,58 +92,5 @@ python main.py --help
 | `parametros_e_ambiente.json` | parâmetros, sementes, máquina e versões |
 | `figura_estimativas.png` | distribuição das estimativas nas repetições |
 | `figura_balanceamento.png` | balanceamento antes e depois do IPW |
-
-## Resultados de referência
-
-Na execução completa realizada para o artigo, o efeito de referência na região
-de suporte comum foi uma redução média de **43,76 ms**. Os resultados médios
-foram:
-
-| Método | Estimativa | Erro absoluto médio | Cobertura do IC95% |
-| --- | ---: | ---: | ---: |
-| Diferença de médias | −8,62 ms | 35,15 ms | 0% |
-| Regressão ajustada | −43,66 ms | 0,43 ms | 100% |
-| IPW | −43,73 ms | 1,10 ms | 95% |
-
-Resultados idênticos exigem as mesmas sementes e versões das bibliotecas. Em
-outras versões ou plataformas, podem ocorrer diferenças numéricas muito
-pequenas decorrentes das rotinas de álgebra linear.
-
-## Correspondência com a metodologia
-
-- `gerar_dados`: implementa as equações de CPU, tratamento e latência P95;
-- `ajustar_propensity_score`: estima a probabilidade de escalonamento;
-- `restringir_suporte`: mantém propensity scores entre 0,05 e 0,95;
-- `estimar_diferenca_medias`: comparação associativa sem ajuste;
-- `estimar_regressao`: regressão com carga, CPU, complexidade e interação;
-- `estimar_ipw`: ponderação pelo inverso da probabilidade de tratamento;
-- `diferenca_media_padronizada`: diagnóstico do balanceamento;
-- `bootstrap`: intervalos de confiança com reestimação de todas as etapas;
-- `criar_resumos` e `criar_figuras`: geração dos resultados apresentados.
-
-## Reprodutibilidade
-
-As sementes padrão vão de `20261001` a `20261020`. O arquivo
-`parametros_e_ambiente.json` registra automaticamente a configuração usada, as
-versões das bibliotecas e as características da máquina. Para preservar a
-reprodutibilidade, mantenha esse arquivo junto aos resultados de cada execução.
-
-## Publicação no GitHub
-
-Depois de criar um repositório vazio no GitHub, execute na pasta do projeto:
-
-```bash
-git init
-git add .
-git commit -m "Adiciona experimento de inferência causal"
-git branch -M main
-git remote add origin URL_DO_REPOSITORIO
-git push -u origin main
-```
-
-Substitua `URL_DO_REPOSITORIO` pela URL exibida pelo GitHub. Antes de tornar o
-repositório público, defina a licença de uso desejada.
-
-## Autor
 
 Rolf Veiga.
